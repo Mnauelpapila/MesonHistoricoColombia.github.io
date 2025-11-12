@@ -1,325 +1,724 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mesón Histórico - Cultura a la mesa</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mesón Histórico — Cultura a la mesa</title>
+  <meta name="description" content="Mesón Histórico, restaurante-museo: gastronomía e historia de Colombia. Reserva experiencias del sabor." />
   <style>
-    /* --- Estilos globales --- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    /* ===========================
+       Reset y estilos base
+       =========================== */
+    * { box-sizing: border-box; }
+    html,body { height: 100%; }
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background-color: #fafafa;
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: #fafafa;
       color: #222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height: 1.5;
       scroll-behavior: smooth;
     }
 
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===========================
+       Variables visuales (colores)
+       =========================== */
+    :root{
+      --amarillo: #f0c419;
+      --amarillo-oscuro: #b8860b;
+      --azul: #0d47a1;
+      --rojo: #c62828;
+      --cafe: #6b3e11;
+      --texto: #222;
+      --muted: #666;
+      --bg-card: #fff;
+      --radius: 14px;
+    }
+
+    /* ===========================
+       Cabecera / Navbar
+       =========================== */
     header {
       position: fixed;
       top: 0;
-      width: 100%;
-      background: rgba(0, 0, 0, 0.6);
-      padding: 15px 0;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));
+      backdrop-filter: blur(6px);
     }
-
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color: white;
+      font-weight:700;
+      font-size: 1.1rem;
+    }
+    .brand .symbol {
+      background: var(--amarillo);
+      color: #111;
+      font-weight:700;
+      width:38px;
+      height:38px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:8px;
+    }
+    nav ul { display:flex; gap: 16px; list-style:none; margin:0; padding:0; align-items:center; }
     nav a {
       color: #fff;
-      text-decoration: none;
-      margin: 0 15px;
-      font-weight: bold;
-      transition: color 0.3s;
+      font-weight:600;
+      padding:6px 8px;
+      border-radius:8px;
+    }
+    nav a:hover { color: var(--amarillo); }
+
+    /* Responsive: hamburguesa */
+    .nav-toggle { display:none; background:transparent; border:0; color:#fff; font-size:1.2rem; cursor:pointer; }
+    @media (max-width:900px){
+      nav ul { display:none; position:absolute; top:64px; right:18px; background: rgba(255,255,255,0.98); color: #222; padding:12px; border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,0.12); flex-direction:column; min-width:220px; }
+      nav ul.show { display:flex; }
+      nav a { color:#222; }
+      .nav-toggle{ display:block; }
+      .brand { color: #fff; }
     }
 
-    nav a:hover {
-      color: #ffd700;
+    /* ===========================
+       Hero / Inicio con video de fondo
+       =========================== */
+    .hero {
+      height: 90vh;
+      min-height: 520px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: white;
+      text-align:center;
+      padding: 0 18px;
+      margin-top:64px; /* espacio por header fijo */
     }
-
-    /* --- Sección Inicio con video de fondo --- */
-    .inicio {
-      position: relative;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #fff;
+    .hero video {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:-2;
+      filter: brightness(0.45) saturate(1.05);
     }
-
-    .inicio video {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -1;
-      filter: brightness(0.6);
+    .hero::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.5));
     }
-
-    .inicio-content h1 {
-      font-size: 3.5em;
-      text-shadow: 2px 2px 8px #000;
-    }
-
-    .inicio-content p {
-      font-size: 1.3em;
-      margin: 20px 0;
-    }
-
-    .btn {
-      background: #daa520;
-      color: #fff;
-      padding: 15px 30px;
-      border: none;
-      border-radius: 30px;
-      cursor: pointer;
-      font-size: 1.1em;
-      transition: background 0.3s;
-    }
-
-    .btn:hover {
-      background: #b8860b;
-    }
-
-    /* --- Sección Concepto --- */
-    section {
-      padding: 100px 10%;
-    }
-
-    #concepto {
-      background: #fff8e1;
-    }
-
-    #concepto h2 {
-      color: #b8860b;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .concepto-content {
-      max-width: 900px;
-      margin: auto;
-      text-align: justify;
-      line-height: 1.7;
-    }
-
-    /* --- Sección Menú Histórico --- */
-    #menu {
-      background: #f0f0f0;
-      text-align: center;
-    }
-
-    .platos {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-    }
-
-    .plato {
-      background: #fff;
-      border-radius: 20px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.2);
-      width: 250px;
-      padding: 15px;
-      cursor: pointer;
-      transition: transform 0.3s;
-    }
-
-    .plato:hover {
-      transform: scale(1.05);
-    }
-
-    .plato img {
-      width: 100%;
-      border-radius: 15px;
-    }
-
-    /* --- Sección Reservas --- */
-    #reservas {
-      background: #fff;
-      text-align: center;
-    }
-
-    form {
-      max-width: 500px;
-      margin: 20px auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    input, select, textarea {
-      padding: 10px;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-      font-size: 1em;
-    }
-
-    /* --- Sección Blog --- */
-    #blog {
-      background: #faf0e6;
-    }
-
-    .blog-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .blog-post {
-      background: #fff;
-      padding: 15px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-
-    .blog-post img {
-      width: 100%;
-      border-radius: 10px;
-    }
-
-    footer {
-      background: #111;
-      color: #ccc;
-      text-align: center;
+    .hero-content {
+      max-width: 980px;
       padding: 30px;
+      border-radius: 14px;
+      backdrop-filter: blur(3px);
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 12px; letter-spacing:0.6px; text-shadow: 2px 4px 18px rgba(0,0,0,0.6); }
+    .hero p { font-size: clamp(1rem, 1.6vw, 1.2rem); color: #fff; margin-bottom:18px; max-width:760px; margin-left:auto; margin-right:auto; }
+    .cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn {
+      border:0;
+      padding:12px 18px;
+      border-radius: 999px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .btn-primary { background: var(--amarillo); color: #111; }
+    .btn-outline { background: transparent; color: #e20c0cff; border: 2px solid rgba(255,255,255,0.15); }
+
+    /* ===========================
+       Secciones generales
+       =========================== */
+    section {
+      padding: 70px 0;
+    }
+    .section-title {
+      text-align:center;
+      margin-bottom: 26px;
+      color: var(--cafe);
+    }
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 8px 30px rgba(15,15,15,0.06);
     }
 
-    footer a {
-      color: #ffd700;
-      text-decoration: none;
+    /* ===========================
+       Nuestro Concepto
+       =========================== */
+    .concepto-grid {
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap: 22px;
+      align-items:start;
+      max-width:1150px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .concepto-text p { text-align:justify; color:var(--texto); }
+    .fact-box { background: linear-gradient(90deg,#fffef8, #fff8e1); border-left:6px solid var(--amarillo); padding:14px; border-radius:10px; }
+
+    @media (max-width:900px){
+      .concepto-grid { grid-template-columns: 1fr; }
+      .hero { min-height: 60vh; }
     }
 
-    @media (max-width: 768px) {
-      .inicio-content h1 { font-size: 2.3em; }
-      nav a { margin: 0 8px; }
+
+    .grid-3 { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; max-width:1150px; margin:0 auto; padding:0 18px; }
+    .kv { padding:14px; border-radius:12px; background:#fff; }
+    .kv h3 { color: var(--amarillo-oscuro); margin-bottom:8px; }
+
+    @media(max-width:900px){ .grid-3 { grid-template-columns:1fr; } }
+
+    
+    .team-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:16px; max-width:1150px; margin:0 auto; padding:0 18px; }
+    .team-card { text-align:left; }
+
+    /* ===========================
+       Sedes
+       =========================== */
+    .sedes-list { max-width:900px; margin:0 auto; display:grid; gap:10px; padding:0 18px; }
+    .sede { padding:12px; background:#fff; border-radius:10px; display:flex; gap:12px; align-items:center; }
+
+    /* ===========================
+       Menú Histórico (platos -> modal)
+       =========================== */
+    .platos-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:18px; max-width:1150px; margin:0 auto; padding:0 18px; }
+    .plato {
+      overflow:hidden;
+      border-radius:12px;
+      background:#fff;
+      box-shadow:0 10px 30px rgba(0,0,0,0.06);
+      cursor:pointer;
+      transition: transform .25s ease;
     }
+    .plato:hover { transform: translateY(-6px); }
+    .plato img { height:170px; object-fit:cover; width:100%; display:block; }
+    .plato .meta { padding:12px; }
+    .plato h4 { margin:0 0 8px 0; color:var(--cafe); }
+
+    /* Modal (plato) */
+    .modal {
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:500;
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+    }
+    .modal.show { display:flex; }
+    .modal-content {
+      width:100%;
+      max-width: 980px;
+      background:#fff;
+      border-radius:14px;
+      overflow:hidden;
+    }
+    .modal-body { display:grid; grid-template-columns: 1fr 360px; gap:12px; padding:16px; }
+    .modal-body .media { border-radius:10px; overflow:hidden; }
+    .modal-close { position:absolute; top:18px; right:18px; background:var(--rojo); color:#fff; border:0; padding:8px 12px; border-radius:8px; cursor:pointer; }
+
+    @media(max-width:960px){
+      .modal-body { grid-template-columns: 1fr; }
+    }
+
+    /* ===========================
+       Reservas
+       =========================== */
+    .reserva-form { max-width:520px; margin: 0 auto; padding:0 18px; }
+    .reserva-form label { display:block; font-weight:600; margin-bottom:6px; color:var(--muted); }
+    .input, input, select, textarea {
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #dcdcdc;
+      margin-bottom:12px;
+      font-size:1rem;
+    }
+    .small { font-size:.9rem; color:var(--muted); }
+
+    /* ===========================
+       Blog / Archivo cultural
+       =========================== */
+    .blog-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:18px; max-width:1150px; margin:0 auto; padding:0 18px; }
+    .post { background:#fff; border-radius:12px; padding:12px; box-shadow:0 8px 20px rgba(0,0,0,0.05); }
+    .post h4 { margin-top:8px; color:var(--cafe); }
+
+    /* ===========================
+       Footer
+       =========================== */
+    footer { background:#111; color:#ddd; padding:24px 18px; margin-top:28px; }
+    .footer-grid { max-width:1150px; margin:0 auto; display:flex; gap:18px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+
+    /* pequeños detalles */
+    .muted { color:var(--muted); }
+    .pill { display:inline-block; padding:6px 10px; border-radius:999px; background:#fff9e8; color:var(--cafe); font-weight:700; }
+
   </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
   <header>
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#concepto">Nuestro Concepto</a>
-      <a href="#menu">El Menú Histórico</a>
-      <a href="#reservas">Reservas</a>
-      <a href="#blog">Archivo Cultural</a>
-    </nav>
+    <div class="container nav">
+      <div class="brand" aria-label="Mesón Histórico">
+        <div class="symbol" aria-hidden="true">1810</div>
+        <div>
+          <div style="font-size:.92rem">Mesón</div>
+          <div style="font-size:.79rem; opacity:.9">Histórico</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+        <ul id="navList">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#concepto">Nuestro Concepto</a></li>
+          <li><a href="#filosofia">Filosofía</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#sedes">Sedes</a></li>
+          <li><a href="#menu">Menú Histórico</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+          <li><a href="#archivo">Archivo</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- INICIO -->
-  <section class="inicio" id="inicio">
-    <video autoplay muted loop>
-      <source src="video/meson-historico.mp4" type="video/mp4">
-      Tu navegador no soporta video HTML5.
-    </video>
-    <div class="inicio-content">
-      <h1>Mesón Histórico</h1>
-      <p>Cultura a la mesa — una experiencia gastronómica y cultural única</p>
-      <button class="btn">Reserva tu Viaje Culinario</button>
+ 
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <video autoplay muted loop playsinline>
+        <source src="/Meson-historico/Video de WhatsApp 2025-11-11 a las 19.23.05_b49b2349.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-content card" role="banner">
+        <h1 id="titulo-hero">Mesón Histórico</h1>
+        <p><strong>"Cultura a la mesa"</strong> — una experiencia gastronómica y educativa que une la historia y los sabores de Colombia.</p>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="document.getElementById('reservas').scrollIntoView({behavior:'smooth'})">Reserva tu Viaje Culinario</button>
+          <a class="btn btn-outline" href="#menu">Explorar el Menú Histórico</a>
+        </div>
+
+        <p class="small" style="margin-top:14px">Sedes principales: Centro Comercial El Tesoro (Aguacatala), Museo de Antioquia, Aero puerto Olaya Herrera y más.</p>
+      </div>
+    </section>
+
+    <!-- ===========================
+         Nuestro Concepto (Intro + Justificación)
+         =========================== -->
+    <section id="concepto" aria-labelledby="concepto-title">
+      <h2 class="section-title" id="concepto-title">Nuestro Concepto</h2>
+
+      <div class="concepto-grid" role="region" aria-label="Descripción del concepto">
+        <div class="card concepto-text">
+          <!-- Texto sacado y adaptado del PPT (Introducción + Justificación) -->
+          <p><strong>Mesón Histórico</strong> nace de la visión de fusionar dos de los más grandes tesoros de Colombia: su inigualable riqueza gastronómica y su fascinante historia. El proyecto se concibe como un <em>restaurante-museo</em> donde cada plato servido es una lección de historia y cada bocado un viaje a nuestras raíces.</p>
+
+          <h3 style="color:var(--cafe); margin-top:14px;">¿Por qué un restaurante-museo?</h3>
+          <p>Porque además de deleitar el paladar, queremos que el público conozca la historia de cada platillo, los procesos de sus ingredientes y el contexto cultural que los rodea. Nuestra propuesta no solo ofrece alimentos de calidad, sino una experiencia inmersiva y educativa.</p>
+
+          <h3 style="color:var(--cafe); margin-top:14px;">Justificación</h3>
+          <ul>
+            <li><strong>Preservación cultural:</strong> Documentamos y difundimos recetas y tradiciones que podrían perderse.</li>
+            <li><strong>Diferenciación:</strong> Un concepto único que atrae a un nicho de alto valor.</li>
+            <li><strong>Fomento del turismo:</strong> Aporta a la oferta cultural y turística del país.</li>
+            <li><strong>Valor educativo:</strong> Plataforma para colegios, turistas y público en general.</li>
+            <li><strong>Sostenibilidad:</strong> Trabajo con productores y artesanos locales.</li>
+          </ul>
+        </div>
+
+        <aside class="card fact-box" aria-label="Datos rápidos">
+          <h4 style="margin-top:0">Datos rápidos</h4>
+          <p><strong>Slogan:</strong> Cultura a la mesa</p>
+          <p><strong>Símbolo:</strong> 1810 (Grito de Independencia)</p>
+          <p><strong>Colores corporativos:</strong> Amarillo, Azul, Rojo, Café</p>
+          <p class="small">Fecha del proyecto: 23-10-2025</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===========================
+         Filosofía Corporativa (Misión, Visión, Valores, Objetivos)
+         =========================== -->
+    <section id="filosofia" aria-labelledby="filo-title">
+      <h2 class="section-title" id="filo-title">Filosofía Corporativa</h2>
+
+      <div class="grid-3">
+        <div class="kv card">
+          <h3>Misión</h3>
+          <p>Brindar a nuestros clientes una experiencia única que combine la riqueza gastronómica de Colombia con la historia y tradición cultural de cada platillo, ofreciendo servicio de calidad, ambiente acogedor, proveedores confiables e innovación continua.</p>
+        </div>
+
+        <div class="kv card">
+          <h3>Visión</h3>
+          <p>Ser reconocidos a nivel nacional e internacional (meta: primer trimestre de 2029) como un referente del restaurante-museo que promueve la cultura y gastronomía colombiana a través de experiencias innovadoras.</p>
+        </div>
+
+        <div class="kv card">
+          <h3>Valores</h3>
+          <ul>
+            <li>Autenticidad</li>
+            <li>Educación cultural</li>
+            <li>Sostenibilidad</li>
+            <li>Innovación</li>
+            <li>Respeto y trabajo en equipo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="max-width:1150px; margin:18px auto 0; padding:0 18px;">
+        <div class="card" style="margin-top:12px;">
+          <h3 style="color:var(--cafe)">Objetivo General</h3>
+          <p>Ofrecer productos, servicios y una experiencia de calidad que garantice la satisfacción del cliente y fomente su retorno como cliente leal del restaurante.</p>
+
+          <h4 style="margin-top:12px;">Objetivos específicos (resumen)</h4>
+          <ul>
+            <li>Preservar y difundir tradiciones culinarias.</li>
+            <li>Generar alianzas con productores locales.</li>
+            <li>Posicionar la marca en turismo gastronómico.</li>
+            <li>Garantizar sostenibilidad operacional y ambiental.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         Equipo y Estrategias (liderazgo, motivación, trabajo en equipo, comunicación)
+         =========================== -->
+    <section id="equipo" aria-labelledby="equipo-title">
+      <h2 class="section-title" id="equipo-title">Nuestro Equipo y Estrategias</h2>
+
+      <div class="team-grid" role="list">
+        <div class="team-card card">
+          <h4 style="margin-top:0">Dirección</h4>
+          <p class="muted">Estrategias de liderazgo</p>
+          <p>Aplicamos liderazgo transformacional y de servicio; los líderes inspiran, empoderan y trabajan desde el ejemplo. Reuniones diarias, planes de carrera y formación continua.</p>
+        </div>
+
+        <div class="team-card card">
+          <h4>Motivación</h4>
+          <p class="muted">Programas internos</p>
+          <p>Programas como "Guardián del Sabor del Mes", formación en historia y gastronomía, y beneficios para el personal para mantener alta motivación y retención.</p>
+        </div>
+
+        <div class="team-card card">
+          <h4>Trabajo en equipo</h4>
+          <p class="muted">Cross-training y objetivos compartidos</p>
+          <p>Briefings interdepartamentales, rotación de roles planificada y sistema 'Buddy' para nuevos empleados.</p>
+        </div>
+
+        <div class="team-card card">
+          <h4>Comunicación</h4>
+          <p class="muted">Canales formales y horizontales</p>
+          <p>Buzón de sugerencias, manual del empleado, capacitaciones y celebraciones de buenas prácticas de comunicación.</p>
+        </div>
+      </div>
+    </section>
+    <section id="sedes" aria-labelledby="sedes-title">
+      <h2 class="section-title" id="sedes-title">Sedes</h2>
+
+      <div class="sedes-list">
+        <div class="sede card">
+          <div style="flex:1">
+            <strong>Principal:</strong> Calle 10 B Sur N 51-52, Aguacatala - Centro Comercial El Tesoro
+            <div class="small muted">Fecha referencia: 23-10-2025</div>
+          </div>
+        </div>
+
+        <div class="sede card">
+          <div style="flex:1">
+            <strong>Otros puntos:</strong> Centro Comercial Puerta del Norte (Bello), Ciudad Fabricato, Aeropuerto Olaya Herrera, Museo de Antioquia, Centro Comercial Mayorca, Biblioteca Pública Piloto.
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="menu" aria-labelledby="menu-title">
+      <h2 class="section-title" id="menu-title">El Menú Histórico</h2>
+      <p style="text-align:center; max-width:900px; margin:0 auto 18px; color:var(--muted)">
+        Cada plato es una exhibición: historia, mapa de origen, fotos y videos del proceso. Haz clic en un plato para ver su página de exhibición.
+      </p>
+
+      <div class="platos-grid" aria-live="polite">
+        
+        <article class="plato" tabindex="0" role="button" aria-pressed="false" onclick="openPlato('ajiaco')" onkeypress="if(event.key==='Enter') openPlato('ajiaco')">
+          <img src="https://imagenes.elpais.com/resizer/v2/S42RJL45ZNJQDMZYUYP3WQWHW4.jpg?auth=6e8799a19db665a880829f251e8632dc110dabd6a85bc2021524f44cd0bf98cb&width=1960&height=1470&smart=true" alt="Ajiaco Santafereño">
+          <div class="meta">
+            <h4>Ajiaco Santafereño</h4>
+            <p class="muted">Explora la historia del ajiaco: sus ingredientes y su vínculo con Bogotá.</p>
+          </div>
+        </article>
+
+       
+        <article class="plato" tabindex="0" role="button" aria-pressed="false" onclick="openPlato('bandeja')" onkeypress="if(event.key==='Enter') openPlato('bandeja')">
+          <img src="https://www.infobae.com/new-resizer/j8Tn2FTf03GyboaZXdMHZtfrIjk=/arc-anglerfish-arc2-prod-infobae/public/7ZLBIEXDAFEUFB2MXROVEX2DHI.jpg" alt="Bandeja Paisa">
+          <div class="meta">
+            <h4>Bandeja Paisa</h4>
+            <p class="muted">Viaje al corazón de Antioquia en cada bocado.</p>
+          </div>
+        </article>
+
+        
+        <article class="plato" tabindex="0" role="button" aria-pressed="false" onclick="openPlato('sancocho')" onkeypress="if(event.key==='Enter') openPlato('sancocho')">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS020bNVW-3tOWnKb36bnF18TWtddLEQd8CCw&s" alt="Sancocho">
+          <div class="meta">
+            <h4>Sancocho</h4>
+            <p class="muted">Sabores ancestrales que unen regiones y generaciones.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+   
+    <div id="platoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-content card" role="document">
+        <button class="modal-close" id="modalClose" aria-label="Cerrar">Cerrar ✕</button>
+        <div class="modal-body">
+          <div class="media" id="modalMedia" aria-hidden="false">
+          
+            <img id="modalImagen" src="" alt="">
+          </div>
+          <aside style="padding:12px;">
+            <h3 id="modalTitulo">Título del plato</h3>
+            <p id="modalDescripcion" class="muted">Historia y descripción...</p>
+
+            <h4 style="margin-top:12px;">Origen e ingredientes</h4>
+            <p id="modalOrigen">Región, ingredientes clave y mapa (placeholder).</p>
+
+            <div style="margin-top:12px;">
+              <button class="btn btn-primary" onclick="document.getElementById('reservas').scrollIntoView({behavior:'smooth'})">Reservar experiencia</button>
+              <button class="btn" onclick="downloadFicha()">Descargar ficha</button>
+            </div>
+          </aside>
+        </div>
+      </div>
     </div>
-  </section>
 
-  <!-- CONCEPTO -->
-  <section id="concepto">
-    <h2>Nuestro Concepto</h2>
-    <div class="concepto-content">
-      <p>Mesón Histórico es un restaurante-museo que fusiona la historia y la gastronomía colombiana. Cada plato cuenta una historia, cada ingrediente tiene un origen y cada experiencia es una conexión con nuestra identidad cultural.</p>
-      <h3>Misión</h3>
-      <p>Preservar y celebrar la riqueza cultural y culinaria de Colombia a través de experiencias inmersivas.</p>
-      <h3>Visión</h3>
-      <p>Convertirnos en el referente nacional e internacional del turismo gastronómico e histórico.</p>
-      <h3>Valores</h3>
-      <ul>
-        <li>Autenticidad</li>
-        <li>Educación cultural</li>
-        <li>Sostenibilidad</li>
-        <li>Innovación</li>
-      </ul>
-    </div>
-  </section>
+    
+    <section id="reservas" aria-labelledby="reservas-title">
+      <h2 class="section-title" id="reservas-title">Reservas</h2>
 
-  <!-- MENÚ HISTÓRICO -->
-  <section id="menu">
-    <h2>El Menú Histórico</h2>
-    <div class="platos">
-      <div class="plato">
-        <img src="img/ajiaco.jpg" alt="Ajiaco Santafereño">
-        <h4>Ajiaco Santafereño</h4>
-        <p>Explora la historia detrás de este plato tradicional de Bogotá.</p>
-      </div>
-      <div class="plato">
-        <img src="img/bandeja-paisa.jpg" alt="Bandeja Paisa">
-        <h4>Bandeja Paisa</h4>
-        <p>Un viaje al corazón de Antioquia en cada bocado.</p>
-      </div>
-      <div class="plato">
-        <img src="img/sancocho.jpg" alt="Sancocho">
-        <h4>Sancocho</h4>
-        <p>Sabores ancestrales que unen a todo un país.</p>
-      </div>
-    </div>
-  </section>
+      <div class="card reserva-form" role="form" aria-label="Formulario de reservas">
+        <form id="formReserva" onsubmit="handleReserva(event)">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" name="nombre" class="input" placeholder="Ej: María Pérez" required>
 
-  <!-- RESERVAS -->
-  <section id="reservas">
-    <h2>Reservas</h2>
-    <p>Elige tu experiencia gastronómica</p>
-    <form>
-      <input type="text" placeholder="Nombre completo" required>
-      <input type="email" placeholder="Correo electrónico" required>
-      <input type="date" required>
-      <select>
-        <option>Experiencia Tradicional</option>
-        <option>Tour Histórico + Cena</option>
-        <option>Maridaje Cultural</option>
-      </select>
-      <button class="btn">Reservar</button>
-    </form>
-  </section>
+         
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" class="input" placeholder="ejemplo@correo.com" required>
 
-  <!-- BLOG / ARCHIVO CULTURAL -->
-  <section id="blog">
-    <h2>Archivo Cultural</h2>
-    <div class="blog-container">
-      <div class="blog-post">
-        <img src="img/cafe.jpg" alt="Café colombiano">
-        <h4>El café: símbolo de nuestra tierra</h4>
-        <p>Conoce cómo el café se convirtió en un emblema de identidad nacional.</p>
-      </div>
-      <div class="blog-post">
-        <img src="img/curador.jpg" alt="Chef y curador">
-        <h4>Detrás del sabor: Chef y Curador</h4>
-        <p>Descubre quiénes están detrás de cada historia culinaria.</p>
-      </div>
-      <div class="blog-post">
-        <img src="img/evento.jpg" alt="Evento cultural">
-        <h4>Eventos gastronómicos</h4>
-        <p>Entérate de los próximos festivales y encuentros en Mesón Histórico.</p>
-      </div>
-    </div>
-  </section>
+          
+          <label for="fecha">Fecha de reserva</label>
+          <input id="fecha" name="fecha" type="date" class="input" required>
 
-  <!-- FOOTER -->
+         
+          <label for="experiencia">Selecciona la experiencia</label>
+          <select id="experiencia" name="experiencia" required>
+            <option value="">-- Elige una --</option>
+            <option>Experiencia Tradicional</option>
+            <option>Tour Histórico + Cena</option>
+            <option>Maridaje Cultural</option>
+          </select>
+
+         
+          <label for="comentarios">Comentarios (alergias, necesidades)</label>
+          <textarea id="comentarios" name="comentarios" rows="4" placeholder="Indica alergias, necesidades de accesibilidad, etc."></textarea>
+
+          <div style="display:flex; gap:10px; align-items:center; margin-top:6px;">
+            <button class="btn btn-primary" type="submit">Solicitar reserva</button>
+            <div id="reservaMsg" class="small muted" aria-live="polite"></div>
+          </div>
+        </form>
+
+        <p class="small" style="margin-top:12px">Nota: Este formulario es un prototipo. Para integrarlo con confirmaciones reales debes conectar un backend (PHP, Node, Firebase, etc.). Puedo ayudarte con esa integración si lo deseas.</p>
+      </div>
+    </section>
+
+    <section id="archivo" aria-labelledby="archivo-title">
+      <h2 class="section-title" id="archivo-title">Archivo Cultural</h2>
+      <p style="text-align:center; color:var(--muted); max-width:920px; margin:0 auto 18px;">
+        Artículos sobre historia culinaria, entrevistas con productores y recetas destacadas. Aquí colocamos entradas prototipo.
+      </p>
+
+      <div class="blog-grid">
+        <article class="post card">
+          <img src="https://cafesluthier.es/wp-content/uploads/2021/03/Historia-del-cafe-en-Colombia-cafemalist-1.jpg" alt="Café colombiano">
+          <h4>El café: símbolo de nuestra tierra</h4>
+          <p class="muted">Conoce cómo el café se convirtió en emblema nacional, procesos y actores locales.</p>
+        </article>
+
+        <article class="post card">
+          <img src="https://inresidence.es/wp-content/uploads/2016/12/juan-manuel-barrientos.png" alt="Chef y curador">
+          <h4>Detrás del sabor: Chef y Curador</h4>
+          <p class="muted">Historias del equipo que transforma ingredientes en relatos comestibles.</p>
+        </article>
+
+        <article class="post card">
+          <img src="https://colombia.co/sites/default/files/marca-pais/images/wp-content/uploads/2022/08/SB_1.jpg" alt="Evento cultural">
+          <h4>Eventos gastronómicos</h4>
+          <p class="muted">Festivales, talleres y actividades que conectan al público con la cultura alimentaria.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
   <footer>
-    <p>© 2025 Mesón Histórico — Cultura a la mesa</p>
-    <p>Síguenos en 
-      <a href="#">Instagram</a> | 
-      <a href="#">Facebook</a> | 
-      <a href="#">YouTube</a>
-    </p>
-  </footer>
+    <div class="footer-grid">
+      <div>
+        <div style="font-weight:700">Mesón Histórico</div>
+        <div class="small muted">Cultura a la mesa · Símbolo: 1810</div>
+        <div class="small" style="margin-top:8px">Email: <a href="mailto:info@mesonhistorico.example">info@mesonhistorico.example</a></div>
+      </div>
 
+      <div class="small muted">© 2025 Mesón Histórico — Todos los derechos reservados</div>
+
+      <div style="text-align:right">
+        <div class="small muted">Síguenos</div>
+        <div style="margin-top:6px">
+          <a class="pill" href="#" style="margin-right:8px">Instagram</a>
+          <a class="pill" href="#" style="background:#e9f5ff;color:var(--azul)">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navList = document.getElementById('navList');
+    navToggle.addEventListener('click', () => {
+      navList.classList.toggle('show');
+    });
+    const platos = {
+      'ajiaco': {
+        titulo: 'Ajiaco Santafereño',
+        imagen: 'img/ajiaco.jpg',
+        descripcion: `El ajiaco es un plato emblemático de Bogotá y la región andina. Su historia combina técnicas indígenas y productos traídos durante la colonia. Tradicionalmente se prepara con varias clases de papa, pollo y la hierba guasca.`,
+        origen: `Región: Bogotá / Ingredientes clave: papa criolla, papa pastusa, papa sabanera, pollo, mazorca, guasca, crema y alcaparras.`,
+        mediaType: 'image'
+      },
+      'bandeja': {
+        titulo: 'Bandeja Paisa',
+        imagen: 'img/bandeja-paisa.jpg',
+        descripcion: `La bandeja paisa reúne platos que representan la tradición campesina antioqueña: fríjoles, arroz, carne molida o chicharrón, huevo, plátano, arepa y aguacate. Su porción generosa refleja costumbres de alimentación calórica de épocas rurales.`,
+        origen: `Región: Antioquia / Ingredientes: fríjol, chicharrón, arroz, arepa, huevo, platano maduro, carne molida.`,
+        mediaType: 'image'
+      },
+      'sancocho': {
+        titulo: 'Sancocho',
+        imagen: 'img/sancocho.jpg',
+        descripcion: `El sancocho es un caldo tradicional presente en muchas regiones de Colombia. Existen variantes (de gallina, de pescado, de carne) y es un plato de reunión familiar y festividades.`,
+        origen: `Regiones: Caribe, Pacífico, Andina / Ingredientes típicos: yuca, plátano, mazorca, tubérculos, carnes/aves/pescado.`,
+        mediaType: 'image'
+      }
+    };
+    const modal = document.getElementById('platoModal');
+    const modalImagen = document.getElementById('modalImagen');
+    const modalTitulo = document.getElementById('modalTitulo');
+    const modalDescripcion = document.getElementById('modalDescripcion');
+    const modalOrigen = document.getElementById('modalOrigen');
+    const modalClose = document.getElementById('modalClose');
+
+    function openPlato(key) {
+      const p = platos[key];
+      if(!p) return;
+      modalImagen.src = p.imagen;
+      modalImagen.alt = p.titulo;
+      modalTitulo.textContent = p.titulo;
+      modalDescripcion.textContent = p.descripcion;
+      modalOrigen.textContent = p.origen + ' (Mapa interactivo y multimedia serán integrados en la versión final).';
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) closeModal();
+    });
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    function downloadFicha() {
+      // Genera un archivo de texto simple con la ficha del plato visible.
+      const titulo = modalTitulo.textContent || 'Ficha';
+      const desc = modalDescripcion.textContent || '';
+      const origen = modalOrigen.textContent || '';
+      const content = `${titulo}\n\n${desc}\n\n${origen}\n\nMesón Histórico — Cultura a la mesa`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = titulo.replace(/\s+/g,'_') + '.txt';
+      document.body.appendChild(a);
+      a.click();
+      URL.revokeObjectURL(url);
+      a.remove();
+    }
+    function handleReserva(event) {
+      event.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const fecha = document.getElementById('fecha').value;
+      const experiencia = document.getElementById('experiencia').value;
+
+      // Validación muy básica
+      if(!nombre || !email || !fecha || !experiencia) {
+        showReservaMsg('Por favor completa todos los campos requeridos.', true);
+        return;
+      }
+
+      // Simular envío (en la versión real esto enviaría a un servidor o servicio)
+      showReservaMsg('Solicitud recibida. Te enviaremos confirmación al correo (prototipo).', false);
+      document.getElementById('formReserva').reset();
+    }
+
+    function showReservaMsg(msg, isError = false) {
+      const el = document.getElementById('reservaMsg');
+      el.textContent = msg;
+      el.style.color = isError ? '#c62828' : 'var(--amarillo-oscuro)';
+      setTimeout(()=> el.textContent = '', 6000);
+    }
+
+    /* ---------------------------
+       Mejora de accesibilidad: cerrar modal con ESC
+       --------------------------- */
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') {
+        if(modal.classList.contains('show')) closeModal();
+        if(navList.classList.contains('show')) navList.classList.remove('show');
+      }
+    });
+
+  </script>
 </body>
 </html>
